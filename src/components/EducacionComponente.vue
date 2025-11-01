@@ -14,7 +14,7 @@ const educacion = ref([
     fecha: '2025', //es el año que se esta cursando.
     title: 'Tecnicatura Universitaria en Programación', 
     descripcion: 'Cursando en la Universidad Tecnológica Nacional (UTN) - Facultad Regional Mendoza. Adquiriendo habilidades en desarrollo de software, lenguajes de programación y análisis de sistemas.', 
-    enlace:'https://www4.frm.utn.edu.ar/tecnicatura-superior-programacion/'
+    enlace:'https://www.frsr.utn.edu.ar/'
   },
   {
     fecha: '2023', // año en que se finalizo.

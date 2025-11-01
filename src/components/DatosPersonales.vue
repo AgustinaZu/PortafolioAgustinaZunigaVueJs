@@ -2,7 +2,6 @@
 import linkedin from '/src/assets/linkedin_icon.svg';
 import instagram from '/src/assets/instagram_icon.svg';
 import github from '/src/assets/github_icon.svg';
-import cv from '/src/assets/cv_resume_icon.svg';
 
 const title = 'Juan Ariel Mazara';
 const descripcion = 'Estudiante en Técnicatura Universitaria en Programación - UTN';
@@ -12,7 +11,7 @@ const redesSociales = [
   { id: 1, name: 'linkedin', src: linkedin, url: 'https://www.linkedin.com/in/arielmazara/' },
   { id: 2, name: 'Instagram', src: instagram, url: 'https://www.instagram.com/arielmazara/' },
   { id: 3, name: 'github', src: github, url: 'https://github.com/ArielMazara' },
-  { id: 4, name: 'curriculum', src: cv, url: '' },
+  
 ];
 const telefono = '+54 9 2622-539357';
 </script>
