@@ -2,10 +2,10 @@
 import { ref } from 'vue';
 
 const fechaColor = ref([]);
-/* Ajustado a 2 colores para los 2 items de educación */
+/* CAMBIO: Ajustado a los colores de tu tema rosado */
 fechaColor.value = [
-  {color: '#41516c'}, // Color para UTN
-  {color: '#FBCA3E'}  // Color para U. Maza
+  {color: 'rgb(197, 90, 120)'}, // Rosa principal
+  {color: 'rgb(82, 28, 46)'}    // Rosa oscuro/vino
 ];
 
 /* Modificado con tu información de la UTN y la Universidad Maza */
@@ -17,10 +17,11 @@ const educacion = ref([
     enlace:'https://www.frsr.utn.edu.ar/'
   },
   {
-    fecha: '2023', // año en que se finalizo.
-    title: 'Contador Público Nacional', 
-    descripcion: 'Título obtenido en la Universidad Juan Agustín Maza. Formación integral en ciencias económicas, contabilidad, finanzas, auditoría y legislación.', 
-    enlace:'https://www.umaza.edu.ar/landings/contador/inicio'
+    fecha: '2022', // año en que se finalizo.
+    title: 'Licenciatura en Turismo y Hoteleria', 
+    // Corregí un typo: "obetino" -> "obtenido", "Encargafs" -> "Encargados"
+    descripcion: 'Título obtenido en el Instituto Superior Técnico de Estudios Económicos de Cuyo. Encargados de planificar, controlar y coordinar funciones relativas a la actividad hotelera. Desarrollo de competencias para identificar, valorizar y promover atractivos con potencialidad turística, para transformarlos en recursos y organizar su explotación responsable.', 
+    enlace:'https://isteec.edu.ar/'
   }
 ]);
 </script>
@@ -37,53 +38,34 @@ const educacion = ref([
 </template>
 
 <style scoped>
-/* Estilos generales */
-/* Importa una fuente moderna. 'Inter' es excelente para UI. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* NOTA: Los @import de fuentes y los resets (*) deben ir 
+   en tu archivo CSS global (ej. main.css), no aquí. */
 
-/* Reseteo de estilos básicos para todos los elementos y pseudo-elementos */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* Estilo para el cuerpo de la página */
-body {
-  /* Paleta de colores más sobria y profesional */
-  --color: #333; /* Texto principal oscuro */
-  --bgColor: #f8f9fa; /* Fondo muy claro */
-  --cardBgColor: #ffffff; /* Fondo de las tarjetas de eventos */
-  --lineColor: #e0e0e0; /* Color de la línea de tiempo */
-  --shadowColor: rgba(0, 0, 0, 0.08); /* Sombra sutil */
-  --hoverShadow: rgba(0, 0, 0, 0.15); /* Sombra al pasar el mouse */
-
-  min-height: 100vh;
-  display: grid;
-  align-content: center;
-  gap: 2rem;
-  padding: 2rem;
-  font-family: 'Inter', sans-serif; /* Nueva fuente */
-  color: var(--color);
-  background: var(--bgColor);
-}
 
 /* Estilos para la lista (timeline) */
 ul {
+  /* CAMBIO: Se movieron las variables aquí desde el "body" */
+  --color: #333; /* Texto principal oscuro */
+  --cardBgColor: #ffffff; /* Fondo de las tarjetas de eventos */
+  
+  /* --- CAMBIOS DE COLOR AL TEMA ROSA --- */
+  --lineColor: rgb(197, 90, 120); /* Color de la línea de tiempo */
+  --shadowColor: rgba(197, 90, 120, 0.15); /* Sombra rosada sutil */
+  --hoverShadow: rgba(197, 90, 120, 0.25); /* Sombra rosada al pasar el mouse */
+
   margin-top: 2rem;
-  --col-gap: 3rem; /* Mayor espacio entre columnas */
-  --row-gap: 3rem; /* Mayor espacio entre filas */
-  --line-w: 0.2rem; /* Línea más delgada */
+  --col-gap: 3rem;
+  --row-gap: 3rem;
+  --line-w: 0.2rem;
   display: grid;
-  grid-template-columns: var(--line-w) 1fr;
+  grid-template-columns: var(--line-w) 1fr; /* Esta es la vista móvil (1 columna) */
   grid-auto-columns: max-content;
   column-gap: var(--col-gap);
   list-style: none;
-  width: min(70rem, 95%); /* Ancho ligeramente mayor */
+  width: min(70rem, 95%);
   margin-inline: auto;
-  position: relative; /* Para el ::before */
+  position: relative;
+  font-family: 'Inter', sans-serif; /* Asumiendo que 'Inter' está cargada globalmente */
 }
 
 /* Estilo para la línea vertical que conecta los elementos de la lista */
@@ -91,10 +73,10 @@ ul::before {
   content: "";
   grid-column: 1;
   grid-row: 1 / span 20;
-  background: var(--lineColor); /* Color de línea más suave */
+  background: var(--lineColor); /* CAMBIO: usa la variable de color rosa */
   border-radius: calc(var(--line-w) / 2);
-  position: absolute; /* Para que no afecte el flujo del contenido */
-  left: 0; /* Asegura que esté en la primera columna */
+  position: absolute;
+  left: 0;
   top: 0;
   bottom: 0;
   width: var(--line-w);
@@ -109,44 +91,43 @@ ul li:not(:last-child) {
 ul li {
   grid-column: 2;
   --inlineP: 1.5rem;
-  margin-inline: var(--inlineP); /* Mantiene un margen para la "fecha" */
+  margin-inline: var(--inlineP);
   grid-row: span 2;
   display: grid;
-  grid-template-rows: min-content min-content min-content auto; /* Añade auto para el enlace */
-  background: var(--cardBgColor);
-  border-radius: 8px; /* Bordes redondeados */
-  box-shadow: 0 4px 12px var(--shadowColor); /* Sombra suave */
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición para efectos hover */
-  padding: 1.5rem; /* Padding interno para el contenido */
-  position: relative; /* Para el círculo */
+  grid-template-rows: min-content min-content min-content auto;
+  background: var(--cardBgColor); /* Fondo blanco de la tarjeta */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--shadowColor); /* CAMBIO: usa sombra rosada */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 1.5rem;
+  position: relative;
 }
 
 /* Efecto hover en los ítems */
 ul li:hover {
-    transform: translateY(-5px); /* Pequeño levantamiento */
-    box-shadow: 0 8px 20px var(--hoverShadow); /* Sombra más pronunciada */
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--hoverShadow); /* CAMBIO: usa sombra rosada */
 }
 
 /* Estilo para la fecha dentro de cada ítem */
 ul li .fecha {
-  --dateH: 2.5rem; /* Altura de fecha ligeramente menor */
+  --dateH: 2.5rem;
   height: var(--dateH);
-  line-height: var(--dateH); /* Centra verticalmente el texto */
+  line-height: var(--dateH);
   text-align: center;
-  background-color: var(--fecha-color);
+  background-color: var(--fecha-color); /* Se define desde el <script> */
   color: white;
-  font-size: 1rem; /* Tamaño de fuente ligeramente menor */
-  font-weight: 600; /* Texto seminegrita */
-  border-radius: 6px; /* Bordes redondeados para la fecha */
-  position: absolute; /* Posiciona absolutamente */
-  top: 1.5rem; /* Ajusta la posición para que esté dentro de la tarjeta */
-  left: calc(-1 * var(--inlineP)); /* Mueve la fecha hacia afuera */
-  padding: 0 1rem; /* Espaciado interno */
-  min-width: 6rem; /* Ancho mínimo para la fecha */
-  z-index: 1; /* Para que esté por encima del contenido */
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  position: absolute;
+  top: 1.5rem;
+  left: calc(-1 * var(--inlineP));
+  padding: 0 1rem;
+  min-width: 6rem;
+  z-index: 1;
 }
 
-/* Quitamos el pseudo-elemento ::before de la fecha para un look más limpio. */
 ul li .fecha::before {
     content: none;
 }
@@ -156,84 +137,80 @@ ul li .fecha::before {
 ul li .fecha::after {
   content: "";
   position: absolute;
-  width: 0.8rem; /* Círculo ligeramente más pequeño */
+  width: 0.8rem;
   aspect-ratio: 1;
   background: var(--cardBgColor); /* Usa el color de fondo de la tarjeta */
-  border: 0.25rem solid var(--fecha-color); /* Borde un poco más delgado */
+  border: 0.25rem solid var(--fecha-color); /* Usa el color de la fecha */
   border-radius: 50%;
   top: 50%;
-  transform: translate(-50%, -50%); /* Centra el círculo en el borde de la fecha */
-  /* Ajusta su posición para la línea. Es (padding + la mitad del ancho de la línea) */
+  transform: translate(-50%, -50%);
   left: calc(var(--inlineP) * -1 - (var(--line-w) / 2) );
-  z-index: 2; /* Para que esté por encima de la línea */
+  z-index: 2;
 }
 
 /* Estilos para el título, descripción y enlace dentro de cada ítem */
 ul li .title {
-  padding-block-start: 0.5rem; /* Ajusta el padding */
+  padding-block-start: 0.5rem;
   padding-block-end: 0.5rem;
-  font-weight: 600; /* Título un poco más grueso */
-  font-size: 1.25rem; /* Tamaño de fuente del título */
-  margin-top: 2rem; /* Espacio para la fecha que se superpone */
-  color: #212529; /* Color más oscuro para el título */
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  color: #212529;
 }
 
 ul li .descripcion {
   padding-block-end: 1rem;
-  font-weight: 400; /* Descripción con peso normal */
-  line-height: 1.6; /* Mejor interlineado para lectura */
-  color: #6c757d; /* Color gris para la descripción */
-  flex-grow: 1; /* Permite que la descripción ocupe el espacio disponible */
+  font-weight: 400;
+  line-height: 1.6;
+  color: #6c757d;
+  flex-grow: 1;
 }
 
 /* Enlace "Saber más" */
 ul li .enlace {
-    display: inline-block; /* Para poder aplicar padding y margin */
+    display: inline-block;
     margin-top: 1rem;
     padding: 0.5rem 1rem;
-    background-color: var(--fecha-color);
+    background-color: var(--fecha-color); /* Usa el color de la fecha */
     color: white;
     text-decoration: none;
     border-radius: 4px;
     font-size: 0.9rem;
     font-weight: 500;
     transition: filter 0.3s ease, transform 0.2s ease;
-    align-self: start; /* Se alinea al inicio */
-    justify-self: start; /* Se alinea al inicio */
+    align-self: start;
+    justify-self: start;
 }
 
 ul li .enlace:hover {
-    filter: brightness(1.15); /* Aclara el color al pasar el mouse */
+    filter: brightness(1.15);
     transform: translateY(-2px);
 }
 
 
-/* Quitamos los pseudo-elementos ::before del título y la descripción */
 ul li .title::before,
 ul li .descripcion::before {
   content: none;
 }
 
 
-/* Media query para pantallas anchas (40rem o más) */
+/* ESTA ES LA VISTA DE ESCRITORIO (2 columnas) */
 @media (min-width: 40rem) {
   ul {
     grid-template-columns: 1fr var(--line-w) 1fr;
   }
   ul::before {
     grid-column: 2;
-    left: 50%; /* Centra la línea */
-    transform: translateX(-50%); /* Centrado exacto */
+    left: 50%;
+    transform: translateX(-50%);
   }
   ul li:nth-child(odd) {
     grid-column: 1;
-    /* Ajusta margen para que el contenido no se pegue a la línea */
     margin-inline-end: var(--col-gap); 
     margin-inline-start: 0;
   }
   ul li:nth-child(even) {
     grid-column: 3;
-    /* Ajusta margen para que el contenido no se pegue a la línea */
     margin-inline-start: var(--col-gap);
     margin-inline-end: 0;
   }
@@ -245,41 +222,24 @@ ul li .descripcion::before {
   /* Ajustes específicos para los ítems impares (lado izquierdo) */
   ul li:nth-child(odd) .fecha {
     left: auto;
-    right: calc(-1 * var(--inlineP)); /* Mueve la fecha a la derecha del ítem */
+    right: calc(-1 * var(--inlineP));
     border-radius: 6px;
   }
 
   ul li:nth-child(odd) .fecha::after {
-    transform: translate(50%, -50%); /* Ajusta el círculo para el lado izquierdo */
+    transform: translate(50%, -50%);
     left: auto;
-    /* Ajusta la posición: (padding + la mitad del ancho de la línea) */
     right: calc(var(--inlineP) * -1 - (var(--line-w) / 2) );
   }
 
   /* Ajustes para el padding de las tarjetas en responsive */
   ul li:nth-child(odd) {
-      padding-right: calc(1.5rem + var(--inlineP)); /* Más espacio a la derecha para la fecha */
+      padding-right: calc(1.5rem + var(--inlineP));
       padding-left: 1.5rem;
   }
   ul li:nth-child(even) {
-      padding-left: calc(1.5rem + var(--inlineP)); /* Más espacio a la izquierda para la fecha */
+      padding-left: calc(1.5rem + var(--inlineP));
       padding-right: 1.5rem;
   }
-}
-
-/* Estilo para los créditos (si los mantienes) */
-.credits {
-  margin-top: 2rem;
-  text-align: center; /* Centra los créditos */
-  font-size: 0.8rem;
-  color: #999;
-}
-.credits a {
-  color: #666;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-.credits a:hover {
-    color: var(--fecha-color); /* Color de acento al pasar el mouse */
 }
 </style>

@@ -1,16 +1,35 @@
 <script setup>
-import icono1 from '/src/assets/agriculture.svg'; // Ícono para AgroGestión
-import icono3 from '/src/assets/linux.svg'; // Ícono Linux
-import icono5 from '/src/assets/git.svg'; // Ícono para Procesos/Git
-
+/* CAMBIO: Ya no necesitamos los 'import' de los íconos */
 import { ref } from 'vue';
 
-const titulo = 'Desarrollador Full Stack';
-const fecha = 'Desde Marzo 2025 / Actualidad';
+const titulo = 'Desarrolladora de Software';
+const fecha = 'Proyectos y Habilidades Relevantes';
+
 const experiencias = ref([
-    { id: 1, src: icono1, parrafo: 'Desarrollé "Agro Gestión Integral", un sistema de escritorio full-stack en Java (con NetBeans) para la gestión agrícola, incluyendo el diseño de la base de datos MySQL.' },
-    { id: 2, src: icono3, parrafo: 'Administré entornos de desarrollo en Linux Mint, incluyendo la instalación de software, configuración del sistema y troubleshooting de bases de datos (MySQL).' },
-    { id: 3, src: icono5, parrafo: 'Gestioné el control de versiones de múltiples proyectos con Git, manejando repositorios, ramas (branching) y colaboración en equipo a través de GitHub.' }
+    { 
+      id: 1, 
+      /* Ícono de Java (blanco) */
+      src: 'https://api.iconify.design/logos:java.svg', 
+      parrafo: 'Diseñé y desarrollé "Agro Gestión Integral", una aplicación de escritorio full-stack en Java (NetBeans) para la gestión agrícola, implementando una base de datos relacional en MySQL.' 
+    },
+    { 
+      id: 2, 
+      /* Ícono de Linux (blanco) */
+      src: 'https://api.iconify.design/logos:linux-tux.svg', 
+      parrafo: 'Administración de entornos de desarrollo en Linux Mint, abarcando la instalación de software, configuración del sistema y resolución de problemas (troubleshooting) de bases de datos.' 
+    },
+    { 
+      id: 3, 
+      /* Ícono de Git (blanco) */
+      src: 'https://api.iconify.design/logos:git-icon.svg', 
+      parrafo: 'Gestión de control de versiones con Git, incluyendo estrategias de ramificación (branching) y flujos de colaboración en equipo (Pull Requests) vía GitHub.' 
+    },
+    { 
+      id: 4, 
+      /* NUEVO ÍTEM: Ícono de Viajes/Mundo para Amadeus */
+      src: 'https://api.iconify.design/mdi:alpha-a-circle.svg?color=white', 
+      parrafo: 'Experiencia con Sistemas GDS (Amadeus): Conocimiento práctico en la gestión de reservas aéreas, hoteleras y servicios turísticos a través del sistema de distribución global (GDS) Amadeus, optimizando procesos de venta y emisión.' 
+    }
 ]);
 </script>
 
@@ -20,8 +39,12 @@ const experiencias = ref([
         <p class="fecha">{{ fecha }}</p>
         <ul class="listado">
             <li class="item" v-for="experencia in experiencias" :key="experencia.id">
-                <img class="imagen-svg" :src="experencia.src" width="45rem" :alt="experencia.parrafo">
-                <p>{{ experencia.parrafo }}</p>
+                <img 
+                    class="imagen-svg" 
+                    :src="experencia.src" 
+                    :alt="experencia.parrafo"
+                >
+                <p v-html="experencia.parrafo"></p>
             </li>
         </ul>
     </div>
@@ -29,77 +52,79 @@ const experiencias = ref([
 
 <style scoped>
 /* Estilos generales para el layout y la tipografía */
-:root {
-    --color-primary: coral;
-    --color-secondary: burlywood;
-    --color-bg-dark: rgb(28, 41, 52);
-    --color-text-light: #e0e0e0;
-    --color-text-dark: #333;
-    --font-sans: 'Roboto', sans-serif; /* Puedes cambiar a otra fuente elegante */
-}
 
 .card {
+    /* Variables CSS adaptadas al tema rosa */
+    --color-primary: white; 
+    --color-secondary: rgba(255, 255, 255, 0.85); 
+    --color-bg-dark: rgb(197, 90, 120); /* Fondo rosado principal */
+    --color-text-light: #f0f0f0; 
+    --font-sans: 'Roboto', sans-serif;
+
     display: flex;
     flex-direction: column;
-    padding: 2.5rem; /* Un poco más de padding */
+    padding: 2.5rem;
     background-color: var(--color-bg-dark);
     border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada para elegancia */
-    max-width: 800px; /* Limitar ancho para mejor legibilidad */
-    margin: 2rem auto; /* Centrar la tarjeta */
+    box-shadow: 0 10px 30px rgba(82, 28, 46, 0.2); /* Sombra rosada oscura */
+    max-width: 800px;
+    margin: 2rem auto;
     font-family: var(--font-sans);
 }
 
 .titulo {
-    font-size: 1.8rem; /* Título un poco más grande */
+    font-size: 1.8rem;
     color: var(--color-primary);
     margin-bottom: 0.5rem;
-    font-weight: 700; /* Negrita para el título */
-    letter-spacing: 0.05em; /* Espaciado de letras sutil */
+    font-weight: 700;
+    letter-spacing: 0.05em;
 }
 
 .fecha {
-    font-size: 1.1rem; /* Fecha un poco más grande */
+    font-size: 1.1rem;
     color: var(--color-secondary);
-    margin-bottom: 2rem; /* Más espacio debajo de la fecha */
-    font-weight: 300; /* Fuente más ligera */
+    margin-bottom: 2rem;
+    font-weight: 300;
 }
 
 .listado {
     display: flex;
     flex-direction: column;
-    list-style: none; /* Quitar viñetas predeterminadas */
+    list-style: none;
     padding: 0;
     margin: 0;
 }
 
 .item {
     display: flex;
-    align-items: flex-start; /* Alinear ítems al inicio */
-    padding: 1.2rem 0; /* Padding vertical para cada item */
+    align-items: flex-start;
+    padding: 1.2rem 0;
     gap: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Separador sutil */
-    transition: background-color 0.3s ease; /* Transición para hover */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+    transition: background-color 0.3s ease;
 }
 
 .item:last-child {
-    border-bottom: none; /* No hay borde en el último item */
+    border-bottom: none;
 }
 
 .item:hover {
-    background-color: rgba(255, 255, 255, 0.05); /* Efecto hover sutil */
-    border-radius: 5px; /* Bordes redondeados en hover */
+    background-color: rgba(255, 255, 255, 0.05); 
+    border-radius: 5px;
 }
 
 .imagen-svg {
-    flex-shrink: 0; /* Asegurar que el SVG no se encoja */
-    /* ¡LÍNEA BORRADA! Ya no forzamos el color */
+    flex-shrink: 0;
+    /* Controlamos el tamaño desde CSS */
+    width: 45px;
+    height: 45px;
+    object-fit: contain; 
 }
 
 .item p {
     font-size: 1rem;
     color: var(--color-text-light);
-    line-height: 1.6; /* Mejorar legibilidad del párrafo */
-    margin: 0; /* Eliminar margen por defecto del párrafo */
+    line-height: 1.6;
+    margin: 0;
 }
 </style>

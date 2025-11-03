@@ -37,7 +37,7 @@ import InteresesComponente from './components/InteresesComponente.vue';
   </main>
   <footer>
       <a href="#top">Inicio</a>
-      <p>© 2025 Juan Ariel Mazara - Portafolio WEB - Tutorial UTN FRSR</p>
+      <p>© 2025 Agustina Victoria Zuniga - Portafolio WEB - Tutorial UTN FRSR</p>
   </footer>
 
 </template>

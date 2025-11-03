@@ -71,13 +71,13 @@ const habilidades = ref([
 </template>
 
 <style scoped>
-/* --- ESTILO PROFESIONAL Y MODERNO --- */
+/* --- ESTILO PROFESIONAL Y ROSADO --- */
 
 .skills-contenedor {
     padding: 2rem;
-    background: linear-gradient(-45deg, #001f3f, #0074D9, #001f3f, #1a1a1a);
+    /* CAMBIO: Fondo con degradado de rosas y oscuros */
+    background: linear-gradient(-45deg, rgb(82, 28, 46), rgb(197, 90, 120), rgb(82, 28, 46), #1a1a1a);
     background-size: 400% 400%;
-    /* Animación más sutil y lenta */
     animation: gradientBG 30s ease infinite;
 }
 
@@ -102,9 +102,11 @@ const habilidades = ref([
     justify-content: left; 
     margin-bottom: 1.5rem; 
     font-size: 1.5em;
-    color: aliceblue;
+    /* CAMBIO: Color de título */
+    color: white;
     font-weight: bold;
-    border-bottom: 1px solid #444; 
+    /* CAMBIO: Borde inferior blanco sutil */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
     padding-bottom: 0.5rem;
 }
 
@@ -121,25 +123,26 @@ const habilidades = ref([
     align-items: center;
     gap: 10px;
     
-    /* Efecto "GLASSMORPHISM" */
-    background-color: rgba(255, 255, 255, 0.08); /* Fondo semitransparente */
-    border: 1px solid rgba(255, 255, 255, 0.15); /* Borde sutil */
+    /* CAMBIO: Glassmorphism con tinte rosado pálido */
+    background-color: rgba(255, 240, 245, 0.1); /* Fondo rosado transparente */
+    border: 1px solid rgba(255, 240, 245, 0.2); /* Borde sutil */
     backdrop-filter: blur(5px); /* Efecto "blur" de cristal */
     
     padding: 0.5em 1em; 
     border-radius: 20px; 
     flex: 0 1 auto; 
     
-    /* Transición suave para el efecto de "elevar" */
     transition: all 0.3s ease;
 }
 
 .skill:hover {
-    /* EFECTO DE ELEVACIÓN */
-    transform: scale(1.2); /* Se agranda sutilmente */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* Sombra 3D */
-    border-color: rgba(255, 255, 255, 0.3); /* Borde más brillante */
-    background-color: rgba(255, 255, 255, 0.15); /* Fondo más opaco */
+    /* CAMBIO: Transformación más sutil */
+    transform: scale(1.1);
+    /* CAMBIO: Sombra rosada */
+    box-shadow: 0 8px 25px rgba(197, 90, 120, 0.3);
+    /* CAMBIO: Borde y fondo más brillantes */
+    border-color: rgba(255, 240, 245, 0.4); 
+    background-color: rgba(255, 240, 245, 0.2);
 }
 
 .skill img {
@@ -153,6 +156,11 @@ const habilidades = ref([
 }
 
 @media (max-width: 768px) {
+    .skills-contenedor {
+        /* NUEVO: Menos padding en móvil */
+        padding: 1rem;
+    }
+    
     .skills-categoria h3 {
         justify-content: center; 
     }

@@ -2,6 +2,10 @@
 // 1. Importa la imagen de tu proyecto. Asegúrate de tener una imagen en esa ruta.
 import proyectoAgro from '/src/assets/agrogestionintegral.png';
 
+// 1.b. Importa el logo de Tregar. 
+// ¡Asegúrate de descargar un logo de Tregar y guardarlo en esa ruta!
+import proyectoTregar from '/src/assets/tregar-logo.png'; // <-- Reemplaza con la ruta real si es diferente
+
 // Este componente muestra una galería de proyectos con información sobre cada proyecto
 import { ref } from 'vue';
 //.ref es una función que se utiliza para crear una referencia reactiva en Vue 3
@@ -17,6 +21,18 @@ misProyectos.value = ([
     projectoLink: "https://github.com/HotCode2025/Codigo-Critico-Segundo-Semestre/tree/main/Proyecto%20Final", // Reemplaza '#' con el enlace real si lo tienes desplegado
     githubLink: "https://github.com/HotCode2025/Codigo-Critico-Segundo-Semestre/tree/main/Proyecto%20Final" // Reemplaza con el enlace a tu repositorio
   },
+
+  // --- PROYECTO TREGAR AÑADIDO ---
+  {
+    id: 2,
+    src: proyectoTregar, // Usa la imagen importada de Tregar
+    titulo: "Control de Stock TREGAR (PseInt)",
+    descripcion: "Control de inventario para lácteos Tregar bajo lógica FIFO (Primero Entrado, Primero Salido). Desarrollado con PseInt.",
+    projectoLink: "https://drive.google.com/drive/folders/1ScL0blcf2h6euA3oBCGzh9fcmfsQebwW?usp=sharing", // Link a tu Google Drive
+    githubLink: "https://drive.google.com/drive/folders/1ScL0blcf2h6euA3oBCGzh9fcmfsQebwW?usp=sharing" // Link a tu Google Drive
+  }
+  // ----------------------------------
+
   // Puedes agregar más proyectos aquí en el futuro si lo deseas
 ])
 
@@ -24,7 +40,7 @@ misProyectos.value = ([
 
 <template>
   <div class="galeria">
-    <li class="proyecto" v-for="proyecto in misProyectos" :key="proyecto.id">
+    <div class="proyecto" v-for="proyecto in misProyectos" :key="proyecto.id">
       <img :src="proyecto.src" :alt="proyecto.titulo">
       <div class="proyecto-info">
         <h3>{{ proyecto.titulo }}</h3>
@@ -33,179 +49,147 @@ misProyectos.value = ([
           <a :href="proyecto.projectoLink" class="btn-ver-mas" target="_blank" rel="noopener noreferrer">Ver
             Proyecto</a>
           <a :href="proyecto.githubLink" class="github-link" target="_blank" rel="noopener noreferrer">Ver
-            Código en GitHub</a>
+            Código</a>
         </div>
       </div>
-    </li>
+    </div>
   </div>
 </template>
 
 <style scoped>
-/*Estilo de fondo de la galeria con un fondo estatico */
-/* .galeria {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    background-image: url('/src/assets/fondo-proyectos.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-} */
-
 /* Estilos Fondo Animado de Css de la galería */
-/* La clase 'galeria' es el contenedor principal de la galería de proyectos */
 .galeria {
-  /* Establece el ancho de la galería al 100% del contenedor padre */
   width: 100%;
-  /* Establece la altura de la galería al 100% del contenedor padre */
   height: 100%;
-  /* Utiliza flexbox para organizar los elementos hijos en la galería */
   display: flex;
-  /* Permite que los elementos se ajusten y pasen a la siguiente línea si no caben en una sola fila */
-  flex-wrap: wrap;
-  /* Establece un espacio de 20px entre los elementos de la galería */
+  flex-wrap: wrap; 
   gap: 20px;
-  /* Agrega un padding de 20px alrededor de la galería */
   padding: 20px;
-  /* Centra los elementos hijos horizontalmente */
   justify-content: center;
-  /* Aplica un fondo con un degradado de colores */
-  background: linear-gradient(-45deg, #021526, #03346E, #6EACDA, #E2E2B6);
-  /* Ajusta el tamaño del fondo para que cubra el área completa */
+  /* --- CAMBIO: Degradado animado en tonos de rosa/blanco --- */
+  background: linear-gradient(-45deg, #FFD1DC, #FFABAB, #FFC0CB, #E6E6FA); /* Rosas suaves y lavanda */
   background-size: 400% 400%;
-  /* Aplica una animación al fondo que dura 15 segundos, tiene una transición suave y se repite infinitamente */
   animation: gradient 15s ease infinite;
+  box-sizing: border-box; 
 }
 
-/* Define una animación llamada 'gradient' para cambiar la posición del fondo */
 @keyframes gradient {
-
-  /* Al inicio, el fondo está posicionado en el 0% horizontal y 50% vertical */
-  0% {
-    background-position: 0% 50%;
-  }
-
-  /* A la mitad de la animación, el fondo se desplaza al 100% horizontal y 50% vertical */
-  50% {
-    background-position: 100% 50%;
-  }
-
-  /* Al final, el fondo vuelve a la posición inicial */
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* La clase 'proyecto' es el contenedor individual de cada proyecto */
 .proyecto {
-  /* Utiliza flexbox para organizar el contenido del proyecto en una columna */
   display: flex;
-  /* Establece la dirección de los elementos en columna */
   flex-direction: column;
-  /* Aplica un borde de 2px sólido y color gris claro (#ddd) alrededor del proyecto */
-  border: 2px solid #ddd;
-  /* Redondea las esquinas del contenedor */
+  /* CAMBIO: Borde más suave */
+  border: 1px solid rgba(197, 90, 120, 0.3); 
   border-radius: 8px;
-  /* Oculta cualquier contenido que se desborde del contenedor */
   overflow: hidden;
-  /* Establece un color de fondo claro para el proyecto */
-  background-color: #f9f9f9;
-  /* Define el ancho máximo del proyecto en 222px */
-  max-width: 222px;
-  /* Hace que el contenedor se ajuste flexiblemente ocupando al menos 300px de ancho */
-  flex: 1 1 300px;
+  background-color: #ffffff; /* Fondo blanco para las tarjetas */
+  flex: 1 1 280px; 
+  /* CAMBIO: Sombra sutil rosada */
+  box-shadow: 0 4px 15px rgba(197, 90, 120, 0.2); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transición para hover */
 }
+
+/* Efecto hover en los proyectos */
+.proyecto:hover {
+    transform: translateY(-5px); /* Pequeño levantamiento */
+    box-shadow: 0 8px 25px rgba(197, 90, 120, 0.35); /* Sombra más pronunciada */
+}
+
 
 /* Estilo para las imágenes dentro del contenedor 'proyecto' */
 .proyecto img {
-  /* Hace que la imagen ocupe el 100% del ancho del contenedor */
   width: 100%;
-  /* Mantiene la relación de aspecto de la imagen */
-  height: auto;
-  /* Asegura que la imagen se muestre como un bloque, sin espacio en línea alrededor */
+  height: auto; 
+  aspect-ratio: 16 / 9;
+  object-fit: cover; 
   display: block;
+  /* CAMBIO: Separador sutil */
+  border-bottom: 1px solid #f0f0f0; 
 }
 
 /* La clase 'proyecto-info' contiene la información del proyecto */
 .proyecto-info {
-  /* Agrega un padding de 15px alrededor de la información */
   padding: 15px;
-  /* Centra el texto dentro del contenedor */
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; 
 }
 
 /* Estilo para los títulos de los proyectos */
 .proyecto-info h3 {
-  /* Establece un margen superior e inferior de 10px */
   margin: 10px 0;
-  /* Define el tamaño de la fuente a 1.3em (relativo al tamaño de fuente del contenedor) */
   font-size: 1.3em;
-  /* Aplica un color gris oscuro (#333) al texto */
-  color: #333;
+  color: #333; /* Texto oscuro para contraste */
 }
 
 /* Estilo para los párrafos de los proyectos */
 .proyecto-info p {
-  /* Establece un margen superior e inferior de 10px */
   margin: 10px 0;
-  /* Define el tamaño de la fuente a 1em (igual al tamaño de fuente base) */
   font-size: 1em;
-  /* Aplica un color gris (#666) al texto */
-  color: #666;
+  color: #666; /* Texto gris para la descripción */
+  flex-grow: 1; 
+  min-height: 60px; 
 }
 
 /* La clase 'proyecto-links' organiza los enlaces y botones del proyecto */
 .proyecto-links {
-  /* Utiliza flexbox para organizar los enlaces en una columna */
   display: flex;
-  /* Establece la dirección de los elementos en columna */
   flex-direction: column;
-  /* Establece un espacio de 10px entre los elementos */
   gap: 10px;
-  /* Agrega un margen superior de 10px */
-  margin-top: 30px;
-
+  margin-top: 20px; 
 }
 
-/* Estilo para el botón 'Ver Más' dentro de la clase 'proyecto-links' */
+/* Estilo para el botón 'Ver Más' */
 .proyecto-links .btn-ver-mas {
-  /* Aplica un color de fondo azul (#007BFF) */
-  background-color: #007BFF;
-  /* Aplica un color de texto blanco */
+  /* CAMBIO: Color principal de rosa para el botón */
+  background-color: rgb(197, 90, 120); 
   color: #fff;
-  /* Agrega un padding de 10px en vertical y 15px en horizontal */
   padding: 10px 15px;
-  /* Redondea las esquinas del botón */
   border-radius: 5px;
-  /* Elimina el subrayado del texto */
   text-decoration: none;
-  /* Aplica una transición suave al cambiar el color de fondo */
   transition: background-color 0.3s;
-  margin-top: 1rem;
+  font-weight: 600; /* Negrita para el texto del botón */
 }
 
-/* Estilo para cuando el botón 'Ver Más' es hover */
 .proyecto-links .btn-ver-mas:hover {
-  /* Cambia el color de fondo a un azul más oscuro (#0056b3) */
-  background-color: #0056b3;
+  /* CAMBIO: Un rosa un poco más oscuro al pasar el mouse */
+  background-color: rgb(160, 70, 95); 
 }
 
-/* Estilo para el enlace a GitHub dentro de la clase 'proyecto-links' */
+/* Estilo para el enlace a GitHub */
 .proyecto-links .github-link {
-  /* Aplica un color gris oscuro (#333) al texto */
-  color: #333;
-  /* Elimina el subrayado del texto */
+  color: rgb(82, 28, 46); /* CAMBIO: Rosa oscuro/vino para el link */
   text-decoration: none;
-  /* Establece el tamaño de fuente a 0.9em (un poco más pequeño que el tamaño base) */
   font-size: 0.9em;
+  transition: color 0.3s;
 }
 
-/* Estilo para cuando el enlace a GitHub es hover */
 .proyecto-links .github-link:hover {
-  /* Añade un subrayado al texto */
+  color: rgb(197, 90, 120); /* CAMBIO: Rosa principal al pasar el mouse */
   text-decoration: underline;
+}
+
+/* ============================================= */
+/* --- PULIDO PARA CELULARES --- */
+/* ============================================= */
+@media (max-width: 600px) {
+  .galeria {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .proyecto {
+    flex-basis: 260px;
+  }
+
+  .proyecto-info p {
+    min-height: auto; 
+  }
 }
 </style>
